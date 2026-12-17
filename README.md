@@ -4,6 +4,89 @@ API backend (TypeScript + Node.js + Express) que sincroniza vulnerabilidades (SA
 
 Projeto desenvolvido como case técnico de processo seletivo. Escopo 100% backend — sem frontend.
 
+<div align="center">
+
+# AppSec Findings API
+
+### Application Security Findings Management
+
+A backend service for synchronizing, classifying and managing application security findings from SAST and SCA tools.
+
+<br/>
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
+
+[Architecture](#architecture) ·
+[API Documentation](#api-documentation) ·
+[Installation](#setup-and-execution) ·
+[Tests](#tests)
+
+</div>
+
+---
+
+## Overview
+
+AppSec Findings API is a backend service designed to centralize application security findings from external SAST and SCA tools.
+
+The service processes approximately 20,000 findings, applies business rules to classify their severity, stores the results in PostgreSQL and provides REST endpoints for querying and analyzing security data.
+
+### Key capabilities
+
+- External findings synchronization
+- Automated P1–P5 classification
+- Idempotent data persistence
+- REST API with filtering and pagination
+- Aggregated security metrics
+- Input validation and structured logging
+
+---
+
+## Project Preview
+
+### API Documentation
+
+<p align="center">
+  <img src="docs/screenshots/swagger-overview.png" width="100%" alt="Swagger API documentation"/>
+</p>
+
+### Findings Synchronization
+
+<p align="center">
+  <img src="docs/screenshots/sync-response.png" width="100%" alt="API synchronization response"/>
+</p>
+
+### Security Metrics
+
+<p align="center">
+  <img src="docs/screenshots/metrics-response.png" width="100%" alt="Security metrics API response"/>
+</p>
+
+---
+
+## Architecture
+
+The application follows a layered architecture with clear separation of responsibilities.
+
+```mermaid
+flowchart TD
+    A[External SAST / SCA Provider] --> B[Vendor Client]
+    B --> C[Routes and Validation]
+    C --> D[Controllers]
+    D --> E[Services]
+    E --> F[Domain Classification]
+    E --> G[Repositories]
+    G --> H[(PostgreSQL)]
+    D --> I[REST API Responses]
+```
+
+---
+
+
 ## Índice
 
 - [Problema e objetivo](#problema-e-objetivo)
