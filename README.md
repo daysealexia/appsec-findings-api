@@ -3,14 +3,11 @@
 API backend (TypeScript + Node.js + Express) que sincroniza vulnerabilidades (SAST/SCA) de um fornecedor externo, aplica regras de classificação de prioridade (P1–P5), persiste em PostgreSQL e expõe endpoints de consulta e métricas.
 
 Projeto desenvolvido como case técnico de processo seletivo. Escopo 100% backend — sem frontend.
+A backend service for synchronizing, classifying and managing application security findings from SAST and SCA tools.
 
 <div align="center">
 
-# AppSec Findings API
 
-### Application Security Findings Management
-
-A backend service for synchronizing, classifying and managing application security findings from SAST and SCA tools.
 
 <br/>
 
